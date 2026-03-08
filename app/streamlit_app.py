@@ -5,6 +5,10 @@ import json
 import numpy as np
 import streamlit.components.v1 as components
 import copy
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+DATA_DIR = BASE_DIR / "data"
 
 alt.data_transformers.disable_max_rows()
 
@@ -15,9 +19,9 @@ st.set_page_config(page_title="Airbnb Beyond the Urban Core", layout="wide")
 # -----------------------------
 @st.cache_data
 def load_listings():
-    chicago = pd.read_csv("../data/chicago_listings.csv")
-    boston = pd.read_csv("../data/boston_listings.csv")
-    seattle = pd.read_csv("../data/seattle_listings.csv")
+    chicago = pd.read_csv(DATA_DIR / "chicago_listings.csv")
+    boston = pd.read_csv(DATA_DIR / "boston_listings.csv")
+    seattle = pd.read_csv(DATA_DIR / "seattle_listings.csv")
 
     chicago["city"] = "Chicago"
     boston["city"] = "Boston"
@@ -35,11 +39,11 @@ def load_listings():
 
 @st.cache_data
 def load_geojson():
-    with open("../data/chicago_neighbourhoods.geojson") as f:
+    with open(DATA_DIR / "chicago_neighbourhoods.geojson") as f:
         chicago_geo = json.load(f)
-    with open("../data/boston_neighbourhoods.geojson") as f:
+    with open(DATA_DIR / "boston_neighbourhoods.geojson") as f:
         boston_geo = json.load(f)
-    with open("../data/seattle_neighbourhoods.geojson") as f:
+    with open(DATA_DIR / "seattle_neighbourhoods.geojson") as f:
         seattle_geo = json.load(f)
 
     return {"Chicago": chicago_geo, "Boston": boston_geo, "Seattle": seattle_geo}
